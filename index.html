@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Round One: a boxing round driven by an event record</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <p class="mark">Round One</p>
+    <p class="tagline">Two fictional fighters, rated in a CSV, box one round with nobody at the controls. Everything you see and hear is read from one time-stamped event record.</p>
+  </div>
+  <nav class="tabs wrap" role="tablist" aria-label="Sections">
+    <button role="tab" id="tab-replay" aria-controls="replay" aria-selected="true">Replay</button>
+    <button role="tab" id="tab-ratings" aria-controls="ratings" aria-selected="false" tabindex="-1">Ratings</button>
+    <button role="tab" id="tab-record" aria-controls="record" aria-selected="false" tabindex="-1">Event record</button>
+    <button role="tab" id="tab-recap" aria-controls="recap" aria-selected="false" tabindex="-1">Recap</button>
+    <button role="tab" id="tab-cues" aria-controls="cues" aria-selected="false" tabindex="-1">Commentary cues</button>
+    <button role="tab" id="tab-sync" aria-controls="sync" aria-selected="false" tabindex="-1">Sync proof</button>
+    <button role="tab" id="tab-footage" aria-controls="footage" aria-selected="false" tabindex="-1">Footage plan</button>
+    <button role="tab" id="tab-handoff" aria-controls="handoff" aria-selected="false" tabindex="-1">Handoff</button>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+
+<section id="replay" role="tabpanel" aria-labelledby="tab-replay">
+  <div class="stage">
+    <canvas id="stage" width="1280" height="720" role="img" aria-label="Broadcast-style replay of the simulated round. The same information is given as text below the controls."></canvas>
+  </div>
+  <div class="controls" role="group" aria-label="Replay controls">
+    <button id="play" class="primary" aria-keyshortcuts="Space">Play</button>
+    <button id="prev" aria-keyshortcuts="ArrowLeft">Previous moment</button>
+    <button id="next" aria-keyshortcuts="ArrowRight">Next moment</button>
+    <label class="seek"><span>Position</span><input id="seek" type="range" min="-3000" max="189000" step="100" value="-3000"></label>
+    <label><span>Speed</span><select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+    <label class="check"><input id="sound" type="checkbox"> Sound</label>
+    <label class="check"><input id="announce" type="checkbox"> Read cues to screen readers</label>
+  </div>
+  <div class="now">
+    <p id="now-time" class="now-time">Before the opening bell</p>
+    <p id="now-stats" class="now-stats"></p>
+    <p id="now-cue" class="now-cue" aria-live="off"></p>
+    <p id="live" class="sr-only" aria-live="polite"></p>
+  </div>
+  <div class="split">
+    <div>
+      <h2>Key moments</h2>
+      <ol id="moments" class="moments"></ol>
+      <p class="hint">Keys: Space plays or pauses, the left and right arrows jump between moments, J and L step five seconds.</p>
+    </div>
+    <div>
+      <h2>Rendered video</h2>
+      <video id="video" controls preload="none" width="1280" height="720" src="media/replay.mp4" aria-describedby="video-note">
+        <track kind="captions" src="files/cues.vtt" srclang="en" label="Commentary cues" default>
+      </video>
+      <p id="video-note" class="hint">The same round rendered frame by frame to H.264 with the synthesised sound and the cues as a caption track. The strip in the bottom right corner is each frame's own time code, read back by the sync check.</p>
+      <p><a href="media/replay.mp4" download>Download replay.mp4</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="ratings" role="tabpanel" aria-labelledby="tab-ratings" hidden>
+  <h1>Change a rating, rerun the round</h1>
+  <p class="lede">The engine reads these numbers and nothing else. Change one, keep the seed, and the round plays out the same until the first moment the change can matter. Then run many seeds each way to see what the change does on average.</p>
+  <div class="rate-grid">
+    <div>
+      <table class="ratings" id="ratings-table">
+        <caption>Fighter ratings (0 to 100) and measurements</caption>
+        <thead><tr><th scope="col">Input and what the engine does with it</th><th scope="col" id="rh-R">Red</th><th scope="col" id="rh-B">Blue</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="runbox">
+      <label class="field"><span>Seed</span><input id="seed" type="number" min="1" max="999999" step="1"></label>
+      <div class="buttons">
+        <button id="run" class="primary">Run the round</button>
+        <button id="reset">Back to the sample</button>
+      </div>
+      <details class="import">
+        <summary>Import ratings from CSV</summary>
+        <label class="field"><span>CSV file</span><input id="csvfile" type="file" accept=".csv,text/csv"></label>
+        <label class="field"><span>Or paste CSV</span><textarea id="csvtext" rows="6" spellcheck="false"></textarea></label>
+        <button id="csvload">Load pasted CSV</button>
+        <p class="hint">Columns: <a href="files/fighters.csv" download>download the sample CSV</a>. Inches, decimal commas, semicolons and a stray percent sign are repaired and reported; anything else stops the run with the line and column.</p>
+      </details>
+      <div id="import-msgs" class="msgs" role="status"></div>
+      <div id="diff" class="diff" aria-live="polite"></div>
+      <div class="sweep">
+        <label class="field"><span>Seeds for the comparison</span><select id="nseeds"><option>100</option><option selected>200</option><option>500</option></select></label>
+        <button id="sweep">Compare across seeds</button>
+        <div id="sweep-out" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+  <h2>A worked example, measured</h2>
+  <div id="example"></div>
+</section>
+
+<section id="record" role="tabpanel" aria-labelledby="tab-record" hidden>
+  <h1>The event record</h1>
+  <p class="lede">Every throw, impact, defensive move, knockdown, count and footwork keyframe, with its time in milliseconds from the opening bell. The replay, the graphics, the cues and the recap read this and nothing else.</p>
+  <div class="filters" role="group" aria-label="Filter events">
+    <label><span>Type</span><select id="f-type"><option value="">All but movement</option></select></label>
+    <label><span>Fighter</span><select id="f-fighter"><option value="">Both</option><option value="R">Red</option><option value="B">Blue</option></select></label>
+    <label class="check"><input id="f-moves" type="checkbox"> Include movement keyframes</label>
+    <p id="f-count" class="hint" aria-live="polite"></p>
+    <p class="dl"><a href="files/record.json" download>record.json</a> <a href="files/events.csv" download>events.csv</a> <a href="files/events-no-movement.csv" download>events-no-movement.csv</a></p>
+  </div>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Events"><table class="events" id="events"><thead><tr><th scope="col">Elapsed</th><th scope="col">Clock</th><th scope="col">Type</th><th scope="col">Fighter</th><th scope="col">Detail</th><th scope="col"><span class="sr-only">Play</span></th></tr></thead><tbody></tbody></table></div>
+  <p id="f-more"></p>
+</section>
+
+<section id="recap" role="tabpanel" aria-labelledby="tab-recap" hidden>
+  <div id="recap-body" class="recap"></div>
+  <h2>Plain-text summary</h2>
+  <p class="hint">The same file the command line prints with <code>npm run review</code>. <a href="files/summary.txt" download>summary.txt</a> <a href="files/recap.md" download>recap.md</a></p>
+  <pre id="summary" class="summary" tabindex="0"></pre>
+</section>
+
+<section id="cues" role="tabpanel" aria-labelledby="tab-cues" hidden>
+  <h1>Commentary cues, with the announcer track left open</h1>
+  <p class="lede">Each cue points at the events it describes and is timed on the round clock. The scheduler places the most important calls first, never lets two lines overlap, and drops or shortens a line rather than letting a call go stale. The suggested lines are placeholders for your announcer; the slot length and word budget are what a recorded line must fit.</p>
+  <div id="cue-stats" class="figures"></div>
+  <p class="dl"><a href="files/announcer-cues.csv" download>announcer-cues.csv</a> <a href="files/cues.vtt" download>cues.vtt</a> <a href="files/cues.srt" download>cues.srt</a> <a href="files/cues.json" download>cues.json</a> <a href="files/announcer-slot.m4a" download>announcer-slot.m4a (silent)</a> <a href="files/timeline.otio" download>timeline.otio</a></p>
+  <div class="tablewrap" tabindex="0" role="region" aria-label="Cue sheet"><table class="cues" id="cue-table"><thead><tr><th scope="col">Cue</th><th scope="col">Starts</th><th scope="col">Slot</th><th scope="col">Words</th><th scope="col">Suggested line</th><th scope="col">Events</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="sync" role="tabpanel" aria-labelledby="tab-sync" hidden>
+  <h1>How the replay, graphics and cues stay in sync</h1>
+  <p class="lede">One clock, one record. The player computes the round time once per frame and draws everything from that time; nothing runs on its own timer. Then the encoded video is read back and checked frame by frame.</p>
+  <div id="sync-body"></div>
+</section>
+
+<section id="footage" role="tabpanel" aria-labelledby="tab-footage" hidden>
+  <div id="footage-body" class="prose"></div>
+</section>
+
+<section id="handoff" role="tabpanel" aria-labelledby="tab-handoff" hidden>
+  <div id="handoff-body" class="prose"></div>
+</section>
+
+</main>
+<footer class="foot wrap"><p>Prepared by Santiago. Fictional fighters, simulated data.</p></footer>
+</body>
+</html>

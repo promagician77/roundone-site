@@ -1,0 +1,103 @@
+========================================================================
+ROUND ONE - PLAIN-TEXT SUMMARY
+========================================================================
+Red corner : Haldor Quist "The Lamplighter" (orthodox, 178 cm, reach 180 cm)
+Blue corner: Emeka Saltwood "Tidewater" (southpaw, 185 cm, reach 193 cm)
+Seed 191, engine roundone 1.0.0, input 8e7da0ee9d7209f0, record 89e4f7e4038d16dd
+Round ended: bell at 3:00
+
+RESULT
+------------------------------------------------------------------------
+Haldor Quist drops Emeka Saltwood and takes round one.
+
+CARDS (10-point must)
+------------------------------------------------------------------------
+Judge     Style                            Quist    Saltwood
+Judge 1   clean punching first                10           8
+Judge 2   rewards pressure                    10           8
+Judge 3   rewards ring craft                  10           8
+
+PUNCH STATS (thrown counted at launch, landed at impact)
+------------------------------------------------------------------------
+                               Quist      Saltwood
+Total landed/thrown        17/64 27%     15/44 34%
+Jabs                        5/25 20%      7/15 47%
+Power punches              12/39 31%      8/29 28%
+Knockdowns scored                  1             0
+Punches blocked                    2             6
+
+KEY MOMENTS (time into the round, broadcast clock)
+------------------------------------------------------------------------
+0:11  (2:49)  Quist's hardest clean shot of the round, a straight right.
+0:24  (2:36)  Saltwood has Quist on the ropes.
+1:32  (1:28)  Quist hurts Saltwood with a straight right.
+1:35  (1:25)  Quist drops Saltwood with a straight right.
+1:41  (1:19)  Saltwood is up at 5 and takes the mandatory eight count.
+2:14  (0:46)  Saltwood's hardest clean shot of the round, a right hook.
+
+COMMENTARY CUES: 41 (announcer slots; see announcer-cues.csv)
+------------------------------------------------------------------------
+C01 00:00.250   3.1s  There is the opening bell for round one.
+C02 00:03.507   2.4s  Saltwood gets through with a jab.
+C03 00:06.050   5.4s  Watch the reach: Saltwood has 13 centimetres on him.
+C04 00:11.622   3.5s  Quist connects with a hard straight right!
+C05 00:15.250   4.8s  Pressure against movement: Quist coming forward, Saltwood boxing.
+C06 00:20.250   4.1s  Quist has landed 1 of 3; Saltwood, 1 of 4.
+C07 00:24.500   2.4s  Saltwood has Quist on the ropes.
+C08 00:27.043   3.1s  Quist keeps walking him down.
+C09 00:30.323   5.6s  Quist lands the straight right.
+C10 00:36.114   2.0s  Left hook lands for Quist.
+C11 00:38.300   2.0s  Quist is making Saltwood miss.
+C12 00:40.486  14.6s  Quist has landed 3 of 10; Saltwood, 1 of 8.
+C13 00:55.250   3.3s  Saltwood is making Quist miss.
+C14 00:58.650   2.0s  Into the clinch they go.
+C15 01:00.836   4.3s  Quist has landed 3 of 15; Saltwood, 2 of 11.
+C16 01:05.250   6.1s  Quist keeps walking him down.
+C17 01:11.548   2.0s  Saltwood with the straight left.
+C18 01:13.734   6.4s  Straight left from Saltwood.
+C19 01:20.250   4.8s  Quist has landed 3 of 18; Saltwood, 4 of 16.
+C20 01:25.250   7.5s  Saltwood is the busier man right now.
+C21 01:32.926   2.7s  Saltwood is hurt!
+C22 01:35.729   5.7s  Down goes Saltwood! Quist drops him with a straight right.
+C23 01:41.600   3.5s  Saltwood is up at 5.
+C24 01:45.250   2.4s  The referee lets them fight on.
+C25 01:47.793   6.9s  Quist is the busier man right now.
+C26 01:54.827   6.8s  Good straight right from Quist.
+C27 02:01.777   2.0s  Solid straight right by Quist.
+C28 02:03.963  11.0s  Quist has landed 8 of 31; Saltwood, 8 of 29.
+C29 02:15.137   2.8s  Saltwood connects with a hard right hook!
+C30 02:18.037   2.4s  Saltwood is finding nothing but air.
+C31 02:20.580   5.1s  Quist has landed 8 of 39; Saltwood, 10 of 32.
+C32 02:25.847   2.8s  Saltwood times the counter, a straight left!
+C33 02:28.747   5.4s  Quist is the busier man right now.
+C34 02:34.283   3.5s  Quist connects with a hard straight right!
+C35 02:37.983   2.4s  What a straight right from Quist!
+C36 02:40.526   7.1s  Quist has landed 14 of 52; Saltwood, 14 of 40.
+C37 02:47.750   2.4s  Straight left from Saltwood.
+C38 02:50.250   7.2s  Ten seconds to go in the round.
+C39 02:57.588   2.5s  Good straight right from Quist.
+C40 03:00.250   3.5s  And there is the bell to end round one.
+C41 03:03.864   8.9s  Round one ends with Quist landing 17 of 64, Saltwood 15 of 44.
+
+RATINGS (0-100)
+------------------------------------------------------------------------
+                     Quist    Saltwood
+hand_speed              64          80
+power                   82          66
+accuracy                66          74
+defense                 55          76
+footwork                58          82
+ring_iq                 70          74
+aggression              84          45
+work_rate               78          60
+stamina                 80          70
+chin                    74          62
+counter                 45          82
+jab_share               35          60
+body_share              40          18
+
+NOTES
+------------------------------------------------------------------------
+Fictional fighters. Every number above is computed from the event record of this run;
+running the same CSV with the same seed reproduces it exactly.
+========================================================================

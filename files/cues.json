@@ -1,0 +1,622 @@
+{
+  "offsetMs": 3000,
+  "wordsPerSecond": 2.8,
+  "cues": [
+    {
+      "id": "C01",
+      "eventMs": 0,
+      "startMs": 250,
+      "endMs": 3357,
+      "videoStartMs": 3250,
+      "slotSec": 3.107,
+      "maxWords": 8,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "There is the opening bell for round one.",
+      "refs": [
+        "bell:start"
+      ]
+    },
+    {
+      "id": "C02",
+      "eventMs": 2752,
+      "startMs": 3507,
+      "endMs": 5900,
+      "videoStartMs": 6507,
+      "slotSec": 2.393,
+      "maxWords": 6,
+      "kind": "pbp",
+      "priority": 2,
+      "text": "Saltwood gets through with a jab.",
+      "refs": [
+        "punch:1"
+      ]
+    },
+    {
+      "id": "C03",
+      "eventMs": 5000,
+      "startMs": 6050,
+      "endMs": 9514,
+      "videoStartMs": 9050,
+      "slotSec": 5.422,
+      "maxWords": 15,
+      "kind": "color",
+      "priority": 1,
+      "text": "Watch the reach: Saltwood has 13 centimetres on him.",
+      "refs": [
+        "ratings:reach_cm"
+      ]
+    },
+    {
+      "id": "C04",
+      "eventMs": 11372,
+      "startMs": 11622,
+      "endMs": 14372,
+      "videoStartMs": 14622,
+      "slotSec": 3.478,
+      "maxWords": 9,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "Quist connects with a hard straight right!",
+      "refs": [
+        "punch:4"
+      ]
+    },
+    {
+      "id": "C05",
+      "eventMs": 15000,
+      "startMs": 15250,
+      "endMs": 18357,
+      "videoStartMs": 18250,
+      "slotSec": 4.85,
+      "maxWords": 13,
+      "kind": "color",
+      "priority": 1,
+      "text": "Pressure against movement: Quist coming forward, Saltwood boxing.",
+      "refs": [
+        "ratings:aggression"
+      ]
+    },
+    {
+      "id": "C06",
+      "eventMs": 20000,
+      "startMs": 20250,
+      "endMs": 24071,
+      "videoStartMs": 23250,
+      "slotSec": 4.1,
+      "maxWords": 11,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 1 of 3; Saltwood, 1 of 4.",
+      "refs": [
+        "stats:20000"
+      ]
+    },
+    {
+      "id": "C07",
+      "eventMs": 24250,
+      "startMs": 24500,
+      "endMs": 26893,
+      "videoStartMs": 27500,
+      "slotSec": 2.393,
+      "maxWords": 6,
+      "kind": "pbp",
+      "priority": 3,
+      "text": "Saltwood has Quist on the ropes.",
+      "refs": [
+        "ropes:R:21250"
+      ]
+    },
+    {
+      "id": "C08",
+      "eventMs": 25000,
+      "startMs": 27043,
+      "endMs": 29079,
+      "videoStartMs": 30043,
+      "slotSec": 3.13,
+      "maxWords": 8,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist keeps walking him down.",
+      "refs": [
+        "window:10000-25000"
+      ]
+    },
+    {
+      "id": "C09",
+      "eventMs": 30073,
+      "startMs": 30323,
+      "endMs": 32359,
+      "videoStartMs": 33323,
+      "slotSec": 5.641,
+      "maxWords": 15,
+      "kind": "pbp",
+      "priority": 4,
+      "text": "Quist lands the straight right.",
+      "refs": [
+        "punch:13"
+      ]
+    },
+    {
+      "id": "C10",
+      "eventMs": 35864,
+      "startMs": 36114,
+      "endMs": 38150,
+      "videoStartMs": 39114,
+      "slotSec": 2.036,
+      "maxWords": 5,
+      "kind": "pbp",
+      "priority": 4,
+      "text": "Left hook lands for Quist.",
+      "refs": [
+        "punch:18"
+      ]
+    },
+    {
+      "id": "C11",
+      "eventMs": 35000,
+      "startMs": 38300,
+      "endMs": 40336,
+      "videoStartMs": 41300,
+      "slotSec": 2.036,
+      "maxWords": 5,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist is making Saltwood miss.",
+      "refs": [
+        "window:20000-35000"
+      ]
+    },
+    {
+      "id": "C12",
+      "eventMs": 40000,
+      "startMs": 40486,
+      "endMs": 44307,
+      "videoStartMs": 43486,
+      "slotSec": 14.614,
+      "maxWords": 40,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 3 of 10; Saltwood, 1 of 8.",
+      "refs": [
+        "stats:40000"
+      ]
+    },
+    {
+      "id": "C13",
+      "eventMs": 55000,
+      "startMs": 55250,
+      "endMs": 57286,
+      "videoStartMs": 58250,
+      "slotSec": 3.25,
+      "maxWords": 9,
+      "kind": "color",
+      "priority": 1,
+      "text": "Saltwood is making Quist miss.",
+      "refs": [
+        "window:40000-55000"
+      ]
+    },
+    {
+      "id": "C14",
+      "eventMs": 58400,
+      "startMs": 58650,
+      "endMs": 60686,
+      "videoStartMs": 61650,
+      "slotSec": 2.036,
+      "maxWords": 5,
+      "kind": "pbp",
+      "priority": 2,
+      "text": "Into the clinch they go.",
+      "refs": [
+        "clinch:58400"
+      ]
+    },
+    {
+      "id": "C15",
+      "eventMs": 60000,
+      "startMs": 60836,
+      "endMs": 64657,
+      "videoStartMs": 63836,
+      "slotSec": 4.264,
+      "maxWords": 11,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 3 of 15; Saltwood, 2 of 11.",
+      "refs": [
+        "stats:60000"
+      ]
+    },
+    {
+      "id": "C16",
+      "eventMs": 65000,
+      "startMs": 65250,
+      "endMs": 67286,
+      "videoStartMs": 68250,
+      "slotSec": 6.148,
+      "maxWords": 17,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist keeps walking him down.",
+      "refs": [
+        "window:50000-65000"
+      ]
+    },
+    {
+      "id": "C17",
+      "eventMs": 71298,
+      "startMs": 71548,
+      "endMs": 73584,
+      "videoStartMs": 74548,
+      "slotSec": 2.036,
+      "maxWords": 5,
+      "kind": "pbp",
+      "priority": 3,
+      "text": "Saltwood with the straight left.",
+      "refs": [
+        "punch:32"
+      ]
+    },
+    {
+      "id": "C18",
+      "eventMs": 72998,
+      "startMs": 73734,
+      "endMs": 75413,
+      "videoStartMs": 76734,
+      "slotSec": 6.366,
+      "maxWords": 17,
+      "kind": "pbp",
+      "priority": 3,
+      "text": "Straight left from Saltwood.",
+      "refs": [
+        "punch:34"
+      ]
+    },
+    {
+      "id": "C19",
+      "eventMs": 80000,
+      "startMs": 80250,
+      "endMs": 84071,
+      "videoStartMs": 83250,
+      "slotSec": 4.85,
+      "maxWords": 13,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 3 of 18; Saltwood, 4 of 16.",
+      "refs": [
+        "stats:80000"
+      ]
+    },
+    {
+      "id": "C20",
+      "eventMs": 85000,
+      "startMs": 85250,
+      "endMs": 88000,
+      "videoStartMs": 88250,
+      "slotSec": 7.526,
+      "maxWords": 21,
+      "kind": "color",
+      "priority": 1,
+      "text": "Saltwood is the busier man right now.",
+      "refs": [
+        "window:70000-85000"
+      ]
+    },
+    {
+      "id": "C21",
+      "eventMs": 92676,
+      "startMs": 92926,
+      "endMs": 94247,
+      "videoStartMs": 95926,
+      "slotSec": 2.653,
+      "maxWords": 7,
+      "kind": "pbp",
+      "priority": 6,
+      "text": "Saltwood is hurt!",
+      "refs": [
+        "hurt:92675",
+        "punch:43"
+      ]
+    },
+    {
+      "id": "C22",
+      "eventMs": 95479,
+      "startMs": 95729,
+      "endMs": 99550,
+      "videoStartMs": 98729,
+      "slotSec": 5.721,
+      "maxWords": 16,
+      "kind": "pbp",
+      "priority": 7,
+      "text": "Down goes Saltwood! Quist drops him with a straight right.",
+      "refs": [
+        "knockdown:95477"
+      ]
+    },
+    {
+      "id": "C23",
+      "eventMs": 101350,
+      "startMs": 101600,
+      "endMs": 103636,
+      "videoStartMs": 104600,
+      "slotSec": 3.5,
+      "maxWords": 9,
+      "kind": "pbp",
+      "priority": 6,
+      "text": "Saltwood is up at 5.",
+      "refs": [
+        "getup:101350"
+      ]
+    },
+    {
+      "id": "C24",
+      "eventMs": 105000,
+      "startMs": 105250,
+      "endMs": 107643,
+      "videoStartMs": 108250,
+      "slotSec": 2.393,
+      "maxWords": 6,
+      "kind": "pbp",
+      "priority": 4,
+      "text": "The referee lets them fight on.",
+      "refs": [
+        "resume:105000"
+      ]
+    },
+    {
+      "id": "C25",
+      "eventMs": 105000,
+      "startMs": 107793,
+      "endMs": 110543,
+      "videoStartMs": 110793,
+      "slotSec": 6.884,
+      "maxWords": 19,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist is the busier man right now.",
+      "refs": [
+        "window:90000-105000"
+      ]
+    },
+    {
+      "id": "C26",
+      "eventMs": 114577,
+      "startMs": 114827,
+      "endMs": 116863,
+      "videoStartMs": 117827,
+      "slotSec": 6.8,
+      "maxWords": 19,
+      "kind": "pbp",
+      "priority": 4,
+      "text": "Good straight right from Quist.",
+      "refs": [
+        "punch:51"
+      ]
+    },
+    {
+      "id": "C27",
+      "eventMs": 121527,
+      "startMs": 121777,
+      "endMs": 123813,
+      "videoStartMs": 124777,
+      "slotSec": 2.036,
+      "maxWords": 5,
+      "kind": "pbp",
+      "priority": 4,
+      "text": "Solid straight right by Quist.",
+      "refs": [
+        "punch:55"
+      ]
+    },
+    {
+      "id": "C28",
+      "eventMs": 120000,
+      "startMs": 123963,
+      "endMs": 127784,
+      "videoStartMs": 126963,
+      "slotSec": 11.024,
+      "maxWords": 30,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 8 of 31; Saltwood, 8 of 29.",
+      "refs": [
+        "stats:120000"
+      ]
+    },
+    {
+      "id": "C29",
+      "eventMs": 134887,
+      "startMs": 135137,
+      "endMs": 137887,
+      "videoStartMs": 138137,
+      "slotSec": 2.75,
+      "maxWords": 7,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "Saltwood connects with a hard right hook!",
+      "refs": [
+        "punch:70"
+      ]
+    },
+    {
+      "id": "C30",
+      "eventMs": 135000,
+      "startMs": 138037,
+      "endMs": 140430,
+      "videoStartMs": 141037,
+      "slotSec": 2.393,
+      "maxWords": 6,
+      "kind": "color",
+      "priority": 1,
+      "text": "Saltwood is finding nothing but air.",
+      "refs": [
+        "window:120000-135000"
+      ]
+    },
+    {
+      "id": "C31",
+      "eventMs": 140000,
+      "startMs": 140580,
+      "endMs": 144401,
+      "videoStartMs": 143580,
+      "slotSec": 5.117,
+      "maxWords": 14,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 8 of 39; Saltwood, 10 of 32.",
+      "refs": [
+        "stats:140000"
+      ]
+    },
+    {
+      "id": "C32",
+      "eventMs": 145597,
+      "startMs": 145847,
+      "endMs": 148597,
+      "videoStartMs": 148847,
+      "slotSec": 2.75,
+      "maxWords": 7,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "Saltwood times the counter, a straight left!",
+      "refs": [
+        "punch:74"
+      ]
+    },
+    {
+      "id": "C33",
+      "eventMs": 145000,
+      "startMs": 148747,
+      "endMs": 151497,
+      "videoStartMs": 151747,
+      "slotSec": 5.386,
+      "maxWords": 15,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist is the busier man right now.",
+      "refs": [
+        "window:130000-145000"
+      ]
+    },
+    {
+      "id": "C34",
+      "eventMs": 154033,
+      "startMs": 154283,
+      "endMs": 157033,
+      "videoStartMs": 157283,
+      "slotSec": 3.55,
+      "maxWords": 9,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "Quist connects with a hard straight right!",
+      "refs": [
+        "punch:85"
+      ]
+    },
+    {
+      "id": "C35",
+      "eventMs": 157733,
+      "startMs": 157983,
+      "endMs": 160376,
+      "videoStartMs": 160983,
+      "slotSec": 2.393,
+      "maxWords": 6,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "What a straight right from Quist!",
+      "refs": [
+        "punch:88"
+      ]
+    },
+    {
+      "id": "C36",
+      "eventMs": 160000,
+      "startMs": 160526,
+      "endMs": 164347,
+      "videoStartMs": 163526,
+      "slotSec": 7.074,
+      "maxWords": 19,
+      "kind": "color",
+      "priority": 1,
+      "text": "Quist has landed 14 of 52; Saltwood, 14 of 40.",
+      "refs": [
+        "stats:160000"
+      ]
+    },
+    {
+      "id": "C37",
+      "eventMs": 167500,
+      "startMs": 167750,
+      "endMs": 169429,
+      "videoStartMs": 170750,
+      "slotSec": 2.35,
+      "maxWords": 6,
+      "kind": "pbp",
+      "priority": 3,
+      "text": "Straight left from Saltwood.",
+      "refs": [
+        "punch:98"
+      ]
+    },
+    {
+      "id": "C38",
+      "eventMs": 170000,
+      "startMs": 170250,
+      "endMs": 173000,
+      "videoStartMs": 173250,
+      "slotSec": 7.188,
+      "maxWords": 20,
+      "kind": "pbp",
+      "priority": 5,
+      "text": "Ten seconds to go in the round.",
+      "refs": [
+        "clapper"
+      ]
+    },
+    {
+      "id": "C39",
+      "eventMs": 177338,
+      "startMs": 177588,
+      "endMs": 179624,
+      "videoStartMs": 180588,
+      "slotSec": 2.512,
+      "maxWords": 7,
+      "kind": "pbp",
+      "priority": 4,
+      "text": "Good straight right from Quist.",
+      "refs": [
+        "punch:108"
+      ]
+    },
+    {
+      "id": "C40",
+      "eventMs": 180000,
+      "startMs": 180250,
+      "endMs": 183714,
+      "videoStartMs": 183250,
+      "slotSec": 3.464,
+      "maxWords": 9,
+      "kind": "pbp",
+      "priority": 7,
+      "text": "And there is the bell to end round one.",
+      "refs": [
+        "bell:end"
+      ]
+    },
+    {
+      "id": "C41",
+      "eventMs": 181800,
+      "startMs": 183864,
+      "endMs": 188757,
+      "videoStartMs": 186864,
+      "slotSec": 8.893,
+      "maxWords": 24,
+      "kind": "color",
+      "priority": 6,
+      "text": "Round one ends with Quist landing 17 of 64, Saltwood 15 of 44.",
+      "refs": [
+        "stats:180000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+<h1>Handoff</h1>
+<p>Everything here runs from the kit with Node 20 or newer. Python 3 with numpy and soundfile is only needed to regenerate the sound and the timeline; ffmpeg and Chrome are only needed to render the video.</p>
+<h2>Run it</h2>
+<pre tabindex="0"><code>npm install
+npm test                                   # 13 engine tests
+npm run round                              # the sample bout: summary on screen, all files in out/
+npm run review                             # plain-text summary only, no visuals
+node cli/round.mjs --events                # the time-stamped event log in the terminal
+node cli/round.mjs --set saltwood.chin=80  # change one rating
+node cli/round.mjs --compare saltwood.chin=80 --seeds 1000
+node cli/round.mjs --csv my-fighters.csv --seed 7
+</code></pre>
+<p>Every command reads <code>data/fighters.csv</code> unless you pass <code>--csv</code>. Ratings are 0 to 100; height and reach are in centimetres (inches are detected and converted, with a warning).</p>
+<p>To rebuild the sound, the video and the timeline after a change:</p>
+<pre tabindex="0"><code>python3 tools/synth_audio.py out/record.json out/audio
+node tools/render_mp4.mjs out/replay.mp4
+python3 tools/check_sync.py out/replay.mp4 out/cues.json out/audio results/sync.json
+python3 tools/make_timeline.py out/cues.json out/replay.mp4 out/timeline.otio
+</code></pre>
+<h2>Files a run produces</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>record.json</code></td>
+<td>The event record: every event with its time in ms from the opening bell, plus inputs, seed and fingerprints</td>
+</tr>
+<tr>
+<td><code>events.csv</code>, <code>events-no-movement.csv</code></td>
+<td>The same events as a table, with elapsed time and broadcast clock</td>
+</tr>
+<tr>
+<td><code>recap.md</code></td>
+<td>The readable recap</td>
+</tr>
+<tr>
+<td><code>summary.txt</code></td>
+<td>The plain-text summary (also what <code>npm run review</code> prints)</td>
+</tr>
+<tr>
+<td><code>cards.json</code></td>
+<td>Each judge's criteria points and score</td>
+</tr>
+<tr>
+<td><code>cues.json</code>, <code>cues.vtt</code>, <code>cues.srt</code></td>
+<td>Commentary cues with event references; captions on the video timeline</td>
+</tr>
+<tr>
+<td><code>announcer-cues.csv</code></td>
+<td>The announcer's sheet: slot start, slot length, word budget, suggested line</td>
+</tr>
+<tr>
+<td><code>timeline.otio</code></td>
+<td>Picture, sound, and an empty announcer track with one marker per cue</td>
+</tr>
+<tr>
+<td><code>replay.mp4</code></td>
+<td>The rendered replay with the sound and a caption track</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Your announcer</h2>
+<p>Record one file per cue, named after it (<code>C01.wav</code>, <code>C02.wav</code>, and so on), each no longer than its slot in <code>announcer-cues.csv</code>. Then:</p>
+<pre tabindex="0"><code>python3 tools/place_announcer.py out/cues.json lines/ out/audio/announcer.wav out/replay.mp4 out/replay-with-announcer.mp4
+</code></pre>
+<p>Each line is placed at its cue's start. Any line longer than its slot is reported. The MP4 gets the announcer as a second audio track, and the original sound is left untouched.</p>
+<h2>Project layout</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>engine/</code></td>
+<td>Ratings import, the round engine, the record index, judges, commentary, recap, exports, poses. Plain JavaScript modules shared by Node and the browser</td>
+</tr>
+<tr>
+<td><code>cli/round.mjs</code></td>
+<td>The command line</td>
+</tr>
+<tr>
+<td><code>web/</code></td>
+<td>The page, the broadcast replay renderer and the clock test</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>Sound synthesis, MP4 render, sync check, timeline, announcer placement, measurements, site build, QA, PDF</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Engine tests</td>
+</tr>
+<tr>
+<td><code>data/</code></td>
+<td>The sample fighters and the showcase seed</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Extending</h2>
+<ul>
+<li><strong>More rounds:</strong> the record is per round. A bout is a list of records with the fighters' stamina and damage carried between them, plus a corner phase between rounds.</li>
+<li><strong>New events:</strong> add the event in the engine, read it in <code>engine/index.mjs</code>, and every downstream view can use it. Existing consumers ignore types they do not know.</li>
+<li><strong>Footage-derived inputs:</strong> the importer reads an optional <code>_sd</code> column per rating, which carries a measurement's uncertainty into the CSV. Section 5 of the footage plan describes the mapping.</li>
+<li><strong>Realistic 3D:</strong> a renderer reads the same record. Unity, Unreal or Godot replaces <code>web/replay.mjs</code>, and the engine, the record, the cues and the checks stay as they are.</li>
+</ul>
+<h2>Assets and licences</h2>
+<ul>
+<li><strong>Fonts:</strong> League Gothic (The League of Moveable Type) and Asap (Omnibus-Type), both under the SIL Open Font License 1.1; licence files are in <code>licenses/</code>.</li>
+<li><strong>Graphics:</strong> every picture is drawn by code in <code>web/replay.mjs</code>. There are no image files, sprites or third-party characters.</li>
+<li><strong>Sound:</strong> the bell, clapper, punches and crowd are synthesised by <code>tools/synth_audio.py</code>. Nothing is sampled.</li>
+<li><strong>Fighters:</strong> both are fictional. Neither name nor appearance is based on a real boxer.</li>
+<li><strong>Development tools</strong> (not shipped in the product): Playwright and axe-core, used only for testing.</li>
+</ul>

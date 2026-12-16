@@ -1,0 +1,142 @@
+<h1>Footage plan: from fight video to simulator inputs</h1>
+<p>This milestone delivers the plan only: no footage is analysed here and no video test is run. Implementation is quoted separately. The plan is written so that every number that reaches the simulator says how it was obtained: measured from the footage, estimated with a model, or inferred from history.</p>
+<h2>1. What goes in</h2>
+<ul>
+<li><strong>Licensed footage only.</strong> The rights must cover analysis and keeping the derived data. Broadcast footage often does not grant this by default.</li>
+<li><strong>Best source first.</strong> Original files at 50 or 60 frames per second, 1080p, progressive, not re-encoded uploads. A second angle helps with landed-versus-blocked calls.</li>
+<li><strong>Per bout:</strong> ring size inside the ropes, each fighter's height and reach from the official record, stance, and round start and end times.</li>
+<li><strong>Known traps:</strong> cuts between cameras, zooms and pans, slow-motion replays (they misreport time), and frame interpolation added by some broadcasters (frames that never happened).</li>
+</ul>
+<h2>2. Pipeline</h2>
+<ol>
+<li><strong>Shot sorting.</strong> Detect cuts. Keep live wide and hard-camera shots. Tag and exclude replays and slow motion.</li>
+<li><strong>Ring calibration.</strong> The canvas is a known square. From the four post bases, or the rope lines at canvas level, fit a homography from the image to the canvas plane. For a moving camera, re-fit per frame by tracking rope lines and canvas features. Output: metres on the canvas, with a fit error for every frame.</li>
+<li><strong>People.</strong> Detect and track both boxers and the referee. Identify the boxers by trunk and glove colour and continuity. Extract 2D pose keypoints per frame (ankles, knees, hips, shoulders, elbows, wrists, head).</li>
+<li><strong>Feet to metres.</strong> When a foot is planted, map its ankle keypoint through the homography to a canvas position.</li>
+<li><strong>Punch events.</strong> From wrist and shoulder trajectories over a short window, detect punch start, type (jab, cross, hook, uppercut), hand and target. Send low-confidence calls to a review screen.</li>
+<li><strong>Outcome.</strong> Landed, blocked or missed, from glove-to-head contact and head snap, with a confidence. From one camera this is an estimate and is labelled as one.</li>
+<li><strong>Profile.</strong> Aggregate per round and per fighter into a profile file: value, unit, method, sample size, interval and the source clips behind each number.</li>
+<li><strong>Ratings.</strong> Map the profile to the simulator's ratings with calibration curves (section 5) and write the CSV, with a <code>_sd</code> column per rating.</li>
+</ol>
+<h2>3. Measuring footwork, punch speed and timing</h2>
+<h3>Footwork</h3>
+<ul>
+<li><strong>Measured:</strong> each fighter's position on the canvas per frame, from planted ankles and the homography.</li>
+<li><strong>Derived from that:</strong> distance covered per minute, average and top speed, step rate, the share of lateral against forward and backward movement, time in the centre against time on the ropes, distance to the opponent over time (range management), and how quickly one fighter closes the angle when the other circles (cutting off the ring).</li>
+<li><strong>Uncertainty:</strong> the homography fit and keypoint jitter give a position error in centimetres, reported per shot. Occluded frames are bridged and flagged, never silently filled.</li>
+<li><strong>Feeds:</strong> <code>footwork</code>, <code>aggression</code> (preferred distance), <code>ring_iq</code> (centre control and cutting off).</li>
+</ul>
+<h3>Punch speed</h3>
+<ul>
+<li><strong>What one camera sees:</strong> the wrist moving across the image. With the calibration at the fighter's depth this becomes metres per second in the image plane. Motion toward or away from the camera is invisible to a single view.</li>
+<li><strong>Why peak speed is an estimate:</strong> lab motion capture measured lead hooks peaking near 12 m/s. At 30 frames per second a fist at that speed moves about 40 cm between frames and smears, so the true peak falls between frames and footage under-reads it.</li>
+<li><strong>What footage measures well:</strong> delivery time, counted in frames from punch start to contact. The same lab work put the jab's delivery time near 405 ms, about 12 frames at 30 fps, read to plus or minus one frame.</li>
+<li><strong>Reported as:</strong> delivery time (measured, plus or minus one frame), average speed over the punch (estimated, with a depth correction), and peak speed (estimated, with a bias correction measured on synthetic footage of known speed).</li>
+<li><strong>Feeds:</strong> <code>hand_speed</code>.</li>
+</ul>
+<h3>Timing</h3>
+<ul>
+<li><strong>Measured:</strong> each timestamp is quantised to the frame (about 17 ms per frame at 60 fps, about 33 ms at 30 fps). From those timestamps: punches thrown per minute, combination length and the gaps between punches, the time from an opponent's punch start to a counter's start, the time from an incoming punch to a defensive move, and clinches per round.</li>
+<li><strong>Feeds:</strong> <code>work_rate</code>, <code>counter</code>, <code>defense</code> (reaction), <code>jab_share</code>, <code>body_share</code>.</li>
+</ul>
+<h2>4. Measured, estimated or inferred</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>How it is obtained</th>
+<th>Class</th>
+<th>Typical uncertainty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position on the canvas</td>
+<td>Ankles through the ring homography</td>
+<td><span class="measure-tag mt-measured">Measured</span></td>
+<td>A few cm, reported per shot</td>
+</tr>
+<tr>
+<td>Distance covered, speed, step rate</td>
+<td>From positions over time</td>
+<td><span class="measure-tag mt-measured">Measured</span></td>
+<td>Follows position error</td>
+</tr>
+<tr>
+<td>Time on ropes, centre control</td>
+<td>From positions and ring edges</td>
+<td><span class="measure-tag mt-measured">Measured</span></td>
+<td>Follows position error</td>
+</tr>
+<tr>
+<td>Punches thrown, type, hand</td>
+<td>Pose trajectories, reviewed when uncertain</td>
+<td><span class="measure-tag mt-measured">Measured</span></td>
+<td>Type confusion rate reported</td>
+</tr>
+<tr>
+<td>Delivery time, combination gaps</td>
+<td>Frame counts</td>
+<td><span class="measure-tag mt-measured">Measured</span></td>
+<td>Plus or minus one frame</td>
+</tr>
+<tr>
+<td>Reaction and counter timing</td>
+<td>Frame counts between both fighters' events</td>
+<td><span class="measure-tag mt-measured">Measured</span></td>
+<td>Plus or minus one frame</td>
+</tr>
+<tr>
+<td>Landed or blocked</td>
+<td>Contact and head snap from one camera</td>
+<td><span class="measure-tag mt-estimated">Estimated</span></td>
+<td>Confidence per punch</td>
+</tr>
+<tr>
+<td>Peak hand speed</td>
+<td>Image speed, depth and bias corrected</td>
+<td><span class="measure-tag mt-estimated">Estimated</span></td>
+<td>Interval from the bias study</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Not visible; proxies such as head snap and knockdowns</td>
+<td><span class="measure-tag mt-inferred">Inferred</span></td>
+<td>Wide; needs many bouts</td>
+</tr>
+<tr>
+<td>Chin</td>
+<td>Knockdowns suffered per clean punch absorbed, across bouts</td>
+<td><span class="measure-tag mt-inferred">Inferred</span></td>
+<td>Wide; history, not one bout</td>
+</tr>
+<tr>
+<td>Stamina</td>
+<td>Decline in work rate and speed across rounds</td>
+<td><span class="measure-tag mt-inferred">Inferred</span></td>
+<td>Needs full fights</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every value keeps its class all the way into the simulator. Estimated and inferred inputs enter as distributions, not single numbers.</p>
+<h2>5. Bringing the inputs into the simulator</h2>
+<ul>
+<li><strong>Profile format:</strong> <code>{ metric, value, unit, class, n, ci_low, ci_high, method, clips }</code> per fighter and per metric.</li>
+<li><strong>Calibration curves:</strong> a rating means "produces this observable in the simulator". The engine is run across a grid of ratings, and its own outputs (punches thrown per round, connect rate, distance covered, reaction delay) give a monotone curve per rating. An observed value is read back through that curve, and its interval comes with it.</li>
+<li><strong>CSV out:</strong> the importer already reads an optional <code>_sd</code> column next to each rating. A run samples ratings within their intervals, so the output is a band of outcomes rather than one result.</li>
+<li><strong>Movement as behaviour:</strong> besides ratings, measured tendencies (preferred distance, circling direction, rope time) can set the engine's movement choices directly. They plug into the same decision points the ratings drive today.</li>
+</ul>
+<h2>6. Validation</h2>
+<ul>
+<li><strong>Hold-out bouts:</strong> build profiles from some bouts, simulate others, and compare per-round thrown, landed, distance covered and rope time against what the footage shows.</li>
+<li><strong>Human agreement:</strong> two reviewers label a sample of punches. Their agreement sets the bar the automatic labels must meet.</li>
+<li><strong>Synthetic footage with known truth:</strong> the replay renderer can produce video of rounds whose every punch speed and position is known, which tests the pipeline before real footage does.</li>
+</ul>
+<h2>7. Risks</h2>
+<ul>
+<li>Rights that do not cover deriving data.</li>
+<li>Camera cuts, zooms and occlusion. With one camera, many punches cannot be called landed or blocked.</li>
+<li>Slow-motion replays and broadcaster frame interpolation.</li>
+<li>Fighters' published heights and reaches are not always accurate. Ratings that lean on them inherit the error.</li>
+</ul>
+<p>Sources for the reference figures: lead hook peak fist velocity about 11.95 m/s and jab delivery time about 405 ms in a 3D motion-capture study of amateur boxers (Stanley et al., 2018).</p>

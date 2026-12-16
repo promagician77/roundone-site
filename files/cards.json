@@ -1,0 +1,99 @@
+{
+  "cards": [
+    {
+      "judge": "J1",
+      "label": "Judge 1",
+      "style": "clean punching first",
+      "points": {
+        "R": 10.68,
+        "B": 7.71
+      },
+      "criteria": {
+        "R": {
+          "clean": 12.47,
+          "aggr": 5.53,
+          "gen": 11.87,
+          "def": 2.04
+        },
+        "B": {
+          "clean": 10.27,
+          "aggr": 0,
+          "gen": 0.84,
+          "def": 4.32
+        }
+      },
+      "margin": 0.162,
+      "score": {
+        "R": 10,
+        "B": 8
+      }
+    },
+    {
+      "judge": "J2",
+      "label": "Judge 2",
+      "style": "rewards pressure",
+      "points": {
+        "R": 10.82,
+        "B": 4.68
+      },
+      "criteria": {
+        "R": {
+          "clean": 14.28,
+          "aggr": 5.53,
+          "gen": 11.87,
+          "def": 2.04
+        },
+        "B": {
+          "clean": 7.69,
+          "aggr": 0,
+          "gen": 0.84,
+          "def": 4.32
+        }
+      },
+      "margin": 0.396,
+      "score": {
+        "R": 10,
+        "B": 8
+      }
+    },
+    {
+      "judge": "J3",
+      "label": "Judge 3",
+      "style": "rewards ring craft",
+      "points": {
+        "R": 10.44,
+        "B": 7.66
+      },
+      "criteria": {
+        "R": {
+          "clean": 13.29,
+          "aggr": 5.53,
+          "gen": 11.87,
+          "def": 2.04
+        },
+        "B": {
+          "clean": 11.27,
+          "aggr": 0,
+          "gen": 0.84,
+          "def": 4.32
+        }
+      },
+      "margin": 0.154,
+      "score": {
+        "R": 10,
+        "B": 8
+      }
+    }
+  ],
+  "wins": {
+    "R": 3,
+    "B": 0,
+    "even": 0
+  },
+  "winner": "R",
+  "kind": "unanimous",
+  "kdAgainst": {
+    "R": 0,
+    "B": 1
+  }
+}

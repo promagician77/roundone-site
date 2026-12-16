@@ -1,0 +1,106 @@
+{
+ "sync": {
+  "file": "replay.mp4",
+  "frames": {
+   "frames": 5760,
+   "fps": 30.0,
+   "unreadable": 0,
+   "framesOffByOneOrMore": 0,
+   "maxAbsOffsetMs": 0.333,
+   "note": "Offset = time code read from the frame pixels minus the frame timestamp in the file."
+  },
+  "captions": {
+   "cuesInFile": 41,
+   "cuesExpected": 41,
+   "textMatches": 41,
+   "maxStartErrorMs": 0,
+   "maxEndErrorMs": 0
+  },
+  "audio": {
+   "sounds": 45,
+   "within1ms": 45,
+   "within5ms": 45,
+   "maxAbsOffsetMs": 0.0,
+   "medianCorr": 0.988,
+   "worst": [
+    {
+     "label": "bell:start",
+     "offsetMs": 0.0,
+     "corr": 0.985
+    },
+    {
+     "label": "punch:1:head",
+     "offsetMs": 0.0,
+     "corr": 0.989
+    },
+    {
+     "label": "punch:4:head",
+     "offsetMs": 0.0,
+     "corr": 0.999
+    }
+   ]
+  },
+  "ticks": "3,600 of 3,600",
+  "posCm": "1.02",
+  "tests": {
+   "pass": 13,
+   "total": 13
+  },
+  "browser": {
+   "sentence": "Both players ran the same record at 4\u00d7 speed in headless Chrome, once at normal speed and once with the CPU slowed 4\u00d7 by the browser's own throttling. The gap is how far the round shown in the picture is from a caption's scheduled time at the moment that caption appears. With separate timers the picture fell behind and never caught up; with one clock the gap is at most the time one frame takes to draw and does not build up.",
+   "caption": "Picture against captions, in round time, at 4\u00d7 playback",
+   "columns": [
+    "Design",
+    "Normal CPU, worst",
+    "Normal CPU, last cue",
+    "CPU slowed 4\u00d7, worst",
+    "CPU slowed 4\u00d7, last cue"
+   ],
+   "rows": [
+    [
+     "Separate timers (animation interval, one timeout per caption)",
+     "683 ms",
+     "669 ms",
+     "135.2 s",
+     "135.2 s"
+    ],
+    [
+     "One clock (this player)",
+     "112 ms",
+     "51 ms",
+     "733 ms",
+     "33 ms"
+    ]
+   ]
+  }
+ },
+ "example": {
+  "sentence": "Raise Saltwood's chin from 62 to 80 and keep seed 191. The round is identical until 1:32.675 into it, the moment the straight right that hurt him lands. With the better chin he is not hurt, there is no knockdown, and the cards go from 10-8, 10-8, 10-8 for Quist to 9-10, 9-10, 9-10. Across 1,000 seeds, the same ones both ways, rounds with a knockdown fall from 1.9% to 0.3%.",
+  "seeds": "1,000",
+  "columns": [
+   "Quist wins",
+   "Saltwood wins",
+   "Even",
+   "Rounds with a knockdown",
+   "Saltwood landed per round"
+  ],
+  "rows": [
+   [
+    "Sample ratings",
+    "45.2%",
+    "47.6%",
+    "7.2%",
+    "1.9%",
+    "19.4"
+   ],
+   [
+    "Saltwood chin 80",
+    "42.3%",
+    "51.4%",
+    "6.3%",
+    "0.3%",
+    "19.5"
+   ]
+  ]
+ }
+}
